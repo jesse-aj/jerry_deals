@@ -3,7 +3,8 @@
  *
  * Product-specific details are optional. Use `priceOptions` only when a product
  * has multiple prices, for example different storage sizes or a sealed option.
- * Images use the shared placeholder until product photos are added.
+ * Put product photos in the matching assets/products category folder and list
+ * their paths in `images`; use the shared placeholder until photos are added.
  */
 window.JERRYDEALS_PRODUCTS = [
   {
@@ -16,7 +17,7 @@ window.JERRYDEALS_PRODUCTS = [
     connectivity: 'WiFi / Hotspot',
     display: '11 inches',
     conditionNotes: 'Very neat',
-    images: ['assets/placeholders/product-placeholder.svg']
+    images: ['assets/products/ipads/ipad-pro-m5.jpg']
   },
   {
     id: 'ipad-11th-generation',
@@ -28,7 +29,7 @@ window.JERRYDEALS_PRODUCTS = [
     storage: '128GB',
     connectivity: 'WiFi Only',
     conditionNotes: 'Sealed',
-    images: ['assets/placeholders/product-placeholder.svg']
+    images: ['assets/products/ipads/ipad-11th-generation.jpg']
   },
   {
     id: 'samsung-galaxy-z-fold-6',
@@ -41,7 +42,7 @@ window.JERRYDEALS_PRODUCTS = [
     ],
     network: 'Factory Unlocked',
     conditionNotes: 'Very neat',
-    images: ['assets/placeholders/product-placeholder.svg']
+    images: ['assets/products/samsung/samsung-galaxy-z-fold-6.jpg']
   },
   {
     id: 'iphone-16-pro-max',
@@ -54,7 +55,7 @@ window.JERRYDEALS_PRODUCTS = [
     batteryHealth: '88%',
     colors: ['Black', 'Desert'],
     supportsSwap: true,
-    images: ['assets/placeholders/product-placeholder.svg']
+    images: ['assets/products/iphones/iphone-16-pro-max.jpg']
   },
   {
     id: 'iphone-17',
@@ -67,7 +68,7 @@ window.JERRYDEALS_PRODUCTS = [
     batteryHealth: '96%',
     colors: ['Lavender'],
     supportsSwap: true,
-    images: ['assets/placeholders/product-placeholder.svg']
+    images: ['assets/products/iphones/iphone-17.jpg']
   },
   {
     id: 'iphone-18-pro',
@@ -82,7 +83,7 @@ window.JERRYDEALS_PRODUCTS = [
       { label: 'Sealed option', storage: '256GB', price: 16700 }
     ],
     supportsSwap: true,
-    images: ['assets/placeholders/product-placeholder.svg']
+    images: ['assets/products/iphones/iphone-18-pro.jpg']
   },
   {
     id: 'iphone-se-2',
@@ -95,7 +96,7 @@ window.JERRYDEALS_PRODUCTS = [
     replacedParts: ['Battery'],
     colors: ['Product Red'],
     supportsSwap: true,
-    images: ['assets/placeholders/product-placeholder.svg']
+    images: ['assets/products/iphones/iphone-se-2.jpg']
   },
   {
     id: 'iphone-13',
@@ -110,7 +111,7 @@ window.JERRYDEALS_PRODUCTS = [
     colors: ['Midnight'],
     conditionNotes: 'Neat',
     supportsSwap: true,
-    images: ['assets/placeholders/product-placeholder.svg']
+    images: ['assets/products/iphones/iphone-13.jpg']
   },
   {
     id: 'iphone-17-pro',
@@ -124,7 +125,7 @@ window.JERRYDEALS_PRODUCTS = [
     colors: ['Cosmic Orange'],
     conditionNotes: 'Very neat',
     supportsSwap: true,
-    images: ['assets/placeholders/product-placeholder.svg']
+    images: ['assets/products/iphones/iphone-17-pro.jpg']
   },
   {
     id: 'iphone-17-pro-max',
@@ -138,7 +139,7 @@ window.JERRYDEALS_PRODUCTS = [
     colors: ['Silver'],
     conditionNotes: 'Very neat',
     supportsSwap: true,
-    images: ['assets/placeholders/product-placeholder.svg']
+    images: ['assets/products/iphones/iphone-17-pro-max.jpg']
   },
   {
     id: 'iphone-15-pro-max',
@@ -151,7 +152,7 @@ window.JERRYDEALS_PRODUCTS = [
     batteryHealth: '76%',
     faults: ['Back cracked'],
     supportsSwap: true,
-    images: ['assets/placeholders/product-placeholder.svg']
+    images: ['assets/products/iphones/iphone-15-pro-max.jpg']
   },
   {
     id: 'iphone-16',
@@ -164,7 +165,7 @@ window.JERRYDEALS_PRODUCTS = [
     batteryHealth: '90%',
     notes: 'Snapchat Ban',
     supportsSwap: true,
-    images: ['assets/placeholders/product-placeholder.svg']
+    images: ['assets/products/iphones/iphone-16.jpg']
   },
   {
     id: 'iphone-18-pro-max',
@@ -177,7 +178,7 @@ window.JERRYDEALS_PRODUCTS = [
     batteryHealth: '100%',
     colors: ['Glacier'],
     supportsSwap: true,
-    images: ['assets/placeholders/product-placeholder.svg']
+    images: ['assets/products/iphones/iphone-18-pro-max.jpg']
   },
   {
     id: 'macbook-air-18',
@@ -189,6 +190,6 @@ window.JERRYDEALS_PRODUCTS = [
     ram: '8GB',
     storage: '128GB',
     colors: ['Space Gray'],
-    images: ['assets/placeholders/product-placeholder.svg']
+    images: ['assets/products/macbooks/macbook-air-18.jpg']
   }
 ];
