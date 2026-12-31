@@ -31,9 +31,9 @@
 
     var isAvailable = product.available !== false;
     var categoryLabel = Store.getCategoryLabel(product.category);
-    var storageOptions = Store.getStorageOptions(product);
-    var currentStorage = Store.getDefaultStorage(product);
-    var currentPrice = Store.resolveProductPrice(product, currentStorage);
+    var priceOptions = Store.getPriceOptions(product);
+    var currentOption = Store.getDefaultOption(product);
+    var currentPrice = Store.resolveProductPrice(product, currentOption);
 
     document.title = 'JerryDEALS — ' + product.name;
 
@@ -138,36 +138,36 @@
         badgeEl.className =
           'inline-flex w-fit px-gutter-sm py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm';
       } else {
-        badgeEl.textContent = product.badge || categoryLabel;
+        badgeEl.textContent = product.condition || categoryLabel;
         badgeEl.className =
           'inline-flex w-fit px-gutter-sm py-gutter-xs rounded-full bg-sky-tint text-light-primary font-label text-label-sm';
       }
     }
     if (titleEl) titleEl.textContent = product.name;
-    if (subtitleEl) subtitleEl.textContent = Store.resolveSpecLabel(product, currentStorage);
+    if (subtitleEl) subtitleEl.textContent = Store.resolveSpecLabel(product, currentOption);
     if (priceEl) priceEl.textContent = Store.formatGHS(currentPrice);
-    if (descEl) descEl.textContent = product.description || '';
+    if (descEl) {
+      descEl.textContent = product.description || '';
+      descEl.hidden = !product.description;
+    }
 
     // Specifications Grid
     var specsWrap = document.getElementById('detail-specs-grid');
     function renderSpecs() {
       if (!specsWrap) return;
-      var specs = Array.isArray(product.specifications) ? product.specifications : [];
+      var specs = Store.getProductDetails(product, currentOption);
       if (!specs.length) {
         specsWrap.hidden = true;
         return;
       }
       specsWrap.hidden = false;
+      specsWrap.classList.toggle('detail-specs-many', specs.length > 4);
       specsWrap.innerHTML = specs
         .map(function (spec) {
-          var val = spec.value;
-          if (currentStorage && spec.label && spec.label.toLowerCase() === 'storage') {
-            val = currentStorage;
-          }
           return (
             '<div class="p-gutter-sm rounded-lg bg-light-surface-container-low text-center">' +
             '<p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">' +
-            Store.escapeHtml(val) +
+            Store.escapeHtml(spec.value) +
             '</p>' +
             '<p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">' +
             Store.escapeHtml(spec.label) +
@@ -179,47 +179,54 @@
     }
     renderSpecs();
 
-    // Storage Capacity Selector (only when applicable)
+    // Purchase option selector (only when a product has multiple prices)
     var storageSection = document.getElementById('detail-storage-section');
     var storageBtnsWrap = document.getElementById('detail-storage-options');
 
     function renderStorageOptions() {
       if (!storageSection || !storageBtnsWrap) return;
-      if (!storageOptions.length) {
+      if (!priceOptions.length) {
         storageSection.hidden = true;
         return;
       }
       storageSection.hidden = false;
-      storageBtnsWrap.innerHTML = storageOptions
-        .map(function (opt) {
-          var isSelected = opt.size === currentStorage;
+      var isStorageSelector = priceOptions.every(function (option) {
+        return Boolean(option.storage) && option.label === option.storage;
+      });
+      var storageLabel = storageSection.querySelector('span');
+      if (storageLabel) {
+        storageLabel.textContent = isStorageSelector ? 'Storage Capacity' : 'Purchase Options';
+      }
+      storageBtnsWrap.innerHTML = priceOptions
+        .map(function (option) {
+          var isSelected = option.label === currentOption;
           var cls = isSelected
             ? 'storage-btn py-gutter-sm px-gutter-md rounded-lg border-2 border-light-primary bg-sky-tint font-label text-label-lg text-light-primary'
             : 'storage-btn py-gutter-sm px-gutter-md rounded-lg border border-light-outline-variant bg-light-surface font-label text-label-lg text-light-on-surface hover:border-light-primary';
           return (
-            '<button type="button" data-storage-size="' +
-            Store.escapeHtml(opt.size) +
+            '<button type="button" data-purchase-option="' +
+            Store.escapeHtml(option.label) +
             '" class="' +
             cls +
             '">' +
-            Store.escapeHtml(opt.size) +
+            Store.escapeHtml(option.label) +
             '</button>'
           );
         })
         .join('');
     }
 
-    if (storageBtnsWrap && storageOptions.length) {
+    if (storageBtnsWrap && priceOptions.length) {
       renderStorageOptions();
       storageBtnsWrap.addEventListener('click', function (e) {
-        var btn = e.target.closest('[data-storage-size]');
+        var btn = e.target.closest('[data-purchase-option]');
         if (!btn) return;
-        currentStorage = btn.getAttribute('data-storage-size');
-        currentPrice = Store.resolveProductPrice(product, currentStorage);
+        currentOption = btn.getAttribute('data-purchase-option');
+        currentPrice = Store.resolveProductPrice(product, currentOption);
         if (priceEl) priceEl.textContent = Store.formatGHS(currentPrice);
-        if (subtitleEl) subtitleEl.textContent = Store.resolveSpecLabel(product, currentStorage);
+        if (subtitleEl) subtitleEl.textContent = Store.resolveSpecLabel(product, currentOption);
         if (buyBtn && isAvailable) {
-          buyBtn.href = Store.whatsappUrl(Store.purchaseMessage(product, currentStorage));
+          buyBtn.href = Store.whatsappUrl(Store.purchaseMessage(product, currentOption));
         }
         renderStorageOptions();
         renderSpecs();
@@ -241,7 +248,7 @@
         if (buyBtnLabel) buyBtnLabel.textContent = 'Currently Unavailable';
       } else {
         buyBtn.removeAttribute('aria-disabled');
-        buyBtn.href = Store.whatsappUrl(Store.purchaseMessage(product, currentStorage));
+        buyBtn.href = Store.whatsappUrl(Store.purchaseMessage(product, currentOption));
         if (buyBtnLabel) buyBtnLabel.textContent = 'Buy Now';
       }
     }
@@ -252,7 +259,7 @@
         addToBagBtn.disabled = true;
       } else {
         addToBagBtn.addEventListener('click', function () {
-          if (window.JerryBag) window.JerryBag.addToBag(product.id, currentStorage);
+          if (window.JerryBag) window.JerryBag.addToBag(product.id, currentOption);
         });
       }
     }

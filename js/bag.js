@@ -22,6 +22,7 @@
     if (entry.productId) {
       return {
         productId: String(entry.productId),
+        option: entry.option ? String(entry.option) : (entry.storage ? String(entry.storage) : ''),
         storage: entry.storage ? String(entry.storage) : '',
         qty: qty
       };
@@ -31,16 +32,18 @@
     if (entry.name && window.JerryStore) {
       var matched = window.JerryStore.getProductByName(entry.name);
       if (matched) {
-        var inferredStorage = '';
-        if (entry.spec && matched.storageOptions) {
-          var foundOpt = matched.storageOptions.find(function (opt) {
-            return entry.spec.indexOf(opt.size) !== -1;
+        var inferredOption = '';
+        if (entry.spec) {
+          var foundOption = window.JerryStore.getPriceOptions(matched).find(function (option) {
+            return entry.spec.indexOf(option.label) !== -1 ||
+              (option.storage && entry.spec.indexOf(option.storage) !== -1);
           });
-          if (foundOpt) inferredStorage = foundOpt.size;
+          if (foundOption) inferredOption = foundOption.label;
         }
         return {
           productId: matched.id,
-          storage: inferredStorage || window.JerryStore.getDefaultStorage(matched),
+          option: inferredOption || window.JerryStore.getDefaultOption(matched),
+          storage: window.JerryStore.getOptionStorage(matched, inferredOption),
           qty: qty
         };
       }
@@ -71,7 +74,7 @@
           product: null,
           available: false,
           name: 'Unavailable Product',
-          spec: entry.storage || 'Removed from catalog',
+          spec: entry.option || entry.storage || 'Removed from catalog',
           price: 0,
           lineTotal: 0,
           img: Store.placeholderUrl(false),
@@ -79,8 +82,9 @@
         };
       }
 
-      var storage = entry.storage || Store.getDefaultStorage(product);
-      var unitPrice = Store.resolveProductPrice(product, storage);
+      var option = entry.option || entry.storage || Store.getDefaultOption(product);
+      var storage = Store.getOptionStorage(product, option);
+      var unitPrice = Store.resolveProductPrice(product, option);
       var isAvailable = product.available !== false;
 
       return {
@@ -89,7 +93,8 @@
         product: product,
         available: isAvailable,
         name: product.name,
-        spec: Store.resolveSpecLabel(product, storage),
+        spec: Store.resolveSpecLabel(product, option),
+        option: option,
         storage: storage,
         price: unitPrice,
         lineTotal: isAvailable ? unitPrice * entry.qty : 0,
@@ -177,7 +182,7 @@
         '<span class="w-12 h-12 rounded-full bg-sky-tint text-light-primary flex items-center justify-center">' +
         '<span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>' +
         '</span>' +
-        '<p class="font-body text-body-md text-light-on-surface-variant">Your bag is empty. Browse our Apple catalog to add devices.</p>' +
+        '<p class="font-body text-body-md text-light-on-surface-variant">Your bag is empty. Browse the catalog to add devices.</p>' +
         '<a href="products.html" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-low text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-sky-tint transition-colors duration-state-change">Browse Catalog</a>' +
         '</div>';
       return;
@@ -219,7 +224,7 @@
     }).join('');
   }
 
-  function addToBag(productId, storage, options) {
+  function addToBag(productId, option, options) {
     var Store = window.JerryStore;
     var product = Store.getProductById(productId);
     if (!product || product.available === false) {
@@ -227,10 +232,10 @@
       return false;
     }
 
-    var chosenStorage = storage || Store.getDefaultStorage(product);
+    var chosenOption = option || Store.getDefaultOption(product);
     var bag = loadBag();
     var existing = bag.find(function (item) {
-      return item.productId === product.id && (item.storage || '') === (chosenStorage || '');
+      return item.productId === product.id && (item.option || item.storage || '') === chosenOption;
     });
 
     if (existing) {
@@ -238,7 +243,8 @@
     } else {
       bag.push({
         productId: product.id,
-        storage: chosenStorage || '',
+        option: chosenOption,
+        storage: Store.getOptionStorage(product, chosenOption),
         qty: 1
       });
     }
@@ -281,8 +287,12 @@
     if (resolved.some(function (item) { return !item.available; })) return;
 
     var lines = resolved.map(function (item) {
+      var selectedOption = item.option && item.option !== item.storage ? item.option : item.storage;
+      var selection = [item.storage, selectedOption !== item.storage ? selectedOption : '']
+        .filter(Boolean)
+        .join(', ');
       return '• ' + item.entry.qty + 'x ' + item.name +
-        (item.storage ? ' (' + item.storage + ')' : '') +
+        (selection ? ' (' + selection + ')' : '') +
         ' — ' + Store.formatGHS(item.lineTotal) +
         ' [ID: ' + item.product.id + ']';
     });
@@ -350,8 +360,9 @@
       var buyBtn = e.target.closest('[data-add-to-bag]');
       if (!buyBtn) return;
       var productId = buyBtn.getAttribute('data-add-to-bag');
-      var storage = buyBtn.getAttribute('data-add-storage') || '';
-      addToBag(productId, storage);
+      var option = buyBtn.getAttribute('data-add-option') ||
+        buyBtn.getAttribute('data-add-storage') || '';
+      addToBag(productId, option);
     });
 
     document.addEventListener('keydown', function (e) {

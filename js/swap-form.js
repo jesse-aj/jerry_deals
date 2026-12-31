@@ -20,7 +20,8 @@
       if (swapEligible.length) {
         targetSelect.innerHTML = '<option value="">Select a replacement iPhone</option>' + swapEligible
           .map(function (p) {
-            var defaultStorage = Store.getDefaultStorage(p);
+            var defaultOption = Store.getDefaultOption(p);
+            var defaultStorage = Store.getOptionStorage(p, defaultOption);
             var label = defaultStorage ? p.name + ' (' + defaultStorage + ')' : p.name;
             return (
               '<option value="' +
@@ -29,12 +30,14 @@
               Store.escapeHtml(p.id) +
               '" data-product-storage="' +
               Store.escapeHtml(defaultStorage) +
+              '" data-product-option="' +
+              Store.escapeHtml(defaultOption) +
               '" data-product-name="' +
               Store.escapeHtml(p.name) +
               '">' +
               Store.escapeHtml(label) +
               ' — ' +
-              Store.escapeHtml(Store.formatGHS(Store.resolveProductPrice(p, defaultStorage))) +
+              Store.escapeHtml(Store.formatGHS(Store.resolveProductPrice(p, defaultOption))) +
               '</option>'
             );
           })
@@ -119,6 +122,7 @@
         var targetProductId = targetOption ? targetOption.value : '';
         var target = targetOption ? targetOption.getAttribute('data-product-name') : '';
         var targetStorage = targetOption ? targetOption.getAttribute('data-product-storage') : '';
+        var targetPurchaseOption = targetOption ? targetOption.getAttribute('data-product-option') : '';
         var targetProduct = Store.getProductById(targetProductId);
         if (!targetProduct) return;
         var model = document.getElementById('swap-model').value;
@@ -147,6 +151,7 @@
           '• Replacement Phone: ' +
           target +
           (targetStorage ? ' (' + targetStorage + ')' : '') +
+          (targetPurchaseOption && targetPurchaseOption !== targetStorage ? ' — ' + targetPurchaseOption : '') +
           ' [Product ID: ' +
           targetProduct.id +
           ']' +

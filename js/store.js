@@ -7,7 +7,7 @@
     return window.JERRYDEALS_CONFIG || {
       storeName: 'JerryDEALS',
       currencySymbol: 'GH₵',
-      heroProductId: 'iphone-16-pro',
+      heroProductId: 'iphone-18-pro',
       heroImage: 'assets/hero/hero-featured.svg',
       mobileHeroImage: 'assets/hero/hero-mobile.webp',
       placeholderImage: 'assets/placeholders/product-placeholder.svg',
@@ -64,15 +64,21 @@
     return 'https://wa.me/' + number + '?text=' + encodeURIComponent(message);
   }
 
-  function purchaseMessage(product, storage) {
-    var chosenStorage = storage || getDefaultStorage(product);
+  function purchaseMessage(product, optionLabel) {
+    var chosenStorage = getOptionStorage(product, optionLabel);
+    var selectedOption = getPriceOptions(product).find(function (option) {
+      return option.label === optionLabel;
+    });
     var lines = [
       'Hello ' + getConfig().storeName + '! I would like to purchase:',
       '',
       'Product: ' + product.name,
-      'Price: ' + formatGHS(resolveProductPrice(product, chosenStorage))
+      'Price: ' + formatGHS(resolveProductPrice(product, optionLabel))
     ];
     if (chosenStorage) lines.push('Storage: ' + chosenStorage);
+    if (selectedOption && selectedOption.label !== chosenStorage) {
+      lines.push('Option: ' + selectedOption.label);
+    }
     lines.push('Product ID: ' + product.id);
     return lines.join('\n');
   }
@@ -114,45 +120,69 @@
     return placeholderUrl(false);
   }
 
-  function getStorageOptions(product) {
-    if (!product || !Array.isArray(product.storageOptions)) return [];
-    return product.storageOptions.filter(function (opt) {
-      return opt && opt.size && typeof opt.price === 'number';
+  function getPriceOptions(product) {
+    if (!product || !Array.isArray(product.priceOptions)) return [];
+    return product.priceOptions.filter(function (option) {
+      return option && option.label && typeof option.price === 'number';
     });
   }
 
-  function getDefaultStorage(product) {
-    var options = getStorageOptions(product);
-    if (!options.length) return product && product.defaultStorage ? product.defaultStorage : '';
-    if (product.defaultStorage) {
-      var match = options.find(function (opt) { return opt.size === product.defaultStorage; });
-      if (match) return match.size;
-    }
-    return options[0].size;
+  function getDefaultOption(product) {
+    var options = getPriceOptions(product);
+    return options.length ? options[0].label : '';
   }
 
-  function resolveProductPrice(product, storage) {
+  function getOptionStorage(product, optionLabel) {
+    var options = getPriceOptions(product);
+    var selected = options.find(function (option) {
+      return option.label === optionLabel;
+    });
+    return (selected && selected.storage) || (product && product.storage) || '';
+  }
+
+  function getDefaultStorage(product) {
+    return getOptionStorage(product, getDefaultOption(product));
+  }
+
+  function resolveProductPrice(product, optionLabel) {
     if (!product) return 0;
-    var options = getStorageOptions(product);
-    if (options.length && storage) {
-      var found = options.find(function (opt) { return opt.size === storage; });
-      if (found) return Number(found.price);
-    }
+    var selectedOption = getPriceOptions(product).find(function (option) {
+      return option.label === optionLabel;
+    });
+    if (selectedOption) return Number(selectedOption.price);
     return Number(product.price || 0);
   }
 
-  function resolveSpecLabel(product, storage) {
-    if (!product) return '';
-    if (storage && product.defaultStorage && storage !== product.defaultStorage && product.shortDescription) {
-      if (product.shortDescription.indexOf(product.defaultStorage) !== -1) {
-        return product.shortDescription.replace(product.defaultStorage, storage);
-      }
-      return storage + ' · ' + product.shortDescription;
+  function getProductDetails(product, optionLabel) {
+    if (!product) return [];
+    var details = [];
+    function add(label, value) {
+      if (value == null || value === '') return;
+      var formatted = Array.isArray(value) ? value.filter(Boolean).join(', ') : String(value);
+      if (formatted) details.push({ label: label, value: formatted });
     }
-    if (storage && (!product.shortDescription || product.shortDescription.indexOf(storage) === -1)) {
-      return storage + (product.shortDescription ? ' · ' + product.shortDescription : '');
-    }
-    return product.shortDescription || '';
+
+    add('Condition', product.condition);
+    add('Storage', getOptionStorage(product, optionLabel));
+    add('Connectivity', product.connectivity);
+    add('Display', product.display);
+    add('Chip', product.chip);
+    add('Network', product.network);
+    add('Battery Health', product.batteryHealth);
+    add('Battery', product.battery);
+    add('RAM', product.ram);
+    add('Colours', product.colors);
+    add('Condition Notes', product.conditionNotes);
+    add('Replaced Parts', product.replacedParts);
+    add('Faults', product.faults);
+    add('Notes', product.notes);
+    return details;
+  }
+
+  function resolveSpecLabel(product, optionLabel) {
+    return getProductDetails(product, optionLabel).map(function (detail) {
+      return detail.value;
+    }).join(' · ');
   }
 
   function renderProductCard(product, options) {
@@ -168,8 +198,9 @@
     var imgSrc = escapeHtml(getProductImage(product, 0));
     var mobileImgSrc = product.mobileImage ? escapeHtml(assetUrl(product.mobileImage, false)) : '';
     var fallbackSrc = escapeHtml(placeholderUrl(false));
-    var defaultStorage = getDefaultStorage(product);
-    var displayPrice = resolveProductPrice(product, defaultStorage);
+    var defaultOption = getDefaultOption(product);
+    var displayPrice = resolveProductPrice(product, defaultOption);
+    var productSummary = resolveSpecLabel(product, defaultOption);
 
     var badgeHtml = '';
     if (!isAvailable) {
@@ -196,14 +227,14 @@
     } else {
       actionsHtml =
         '<a href="' +
-        escapeHtml(whatsappUrl(purchaseMessage(product, defaultStorage))) +
+        escapeHtml(whatsappUrl(purchaseMessage(product, defaultOption))) +
         '" target="_blank" rel="noopener noreferrer" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="product-action-buy inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-sea-blue active:scale-[0.98] transition duration-state-change">' +
         '<span data-design-text-token="label-lg">Buy Now</span>' +
         '</a>' +
         '<button type="button" data-add-to-bag="' +
         escapeHtml(product.id) +
-        '" data-add-storage="' +
-        escapeHtml(defaultStorage) +
+        '" data-add-option="' +
+        escapeHtml(defaultOption) +
         '" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="product-action-secondary inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-low text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-sky-tint active:scale-[0.98] transition duration-state-change">' +
         '<span data-design-text-token="label-lg">Add to Bag</span>' +
         '</button>';
@@ -263,7 +294,7 @@
       headingTag +
       '>' +
       '<p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">' +
-      escapeHtml(product.shortDescription) +
+      escapeHtml(productSummary) +
       '</p>' +
       '</div>' +
       '<p class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">' +
@@ -293,7 +324,10 @@
     placeholderUrl: placeholderUrl,
     handleImageError: handleImageError,
     getProductImage: getProductImage,
-    getStorageOptions: getStorageOptions,
+    getPriceOptions: getPriceOptions,
+    getProductDetails: getProductDetails,
+    getOptionStorage: getOptionStorage,
+    getDefaultOption: getDefaultOption,
     getDefaultStorage: getDefaultStorage,
     resolveProductPrice: resolveProductPrice,
     resolveSpecLabel: resolveSpecLabel,

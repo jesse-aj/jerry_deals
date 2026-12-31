@@ -80,7 +80,7 @@
           p.name,
           p.category,
           Store.getCategoryLabel(p.category),
-          p.shortDescription,
+          Store.resolveSpecLabel(p, Store.getDefaultOption(p)),
           p.description
         ]
           .join(' ')
@@ -90,7 +90,7 @@
 
       if (filterStatusEl) {
         if (activeCat === 'other') {
-          filterStatusEl.textContent = 'Showing: Other Apple Products (MacBook, iPad, Apple Watch & Accessories)';
+          filterStatusEl.textContent = 'Showing: Other Devices (Android, MacBook & iPad)';
           filterStatusEl.hidden = false;
         } else {
           filterStatusEl.hidden = true;
