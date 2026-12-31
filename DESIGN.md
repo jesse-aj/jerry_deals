@@ -5,7 +5,7 @@ description: "Minimalist, Apple-inspired e-commerce design system anchored by Je
 
 ## Overview
 
-JerryDEALS is a Kumasi (KNUST)-based Apple gadget storefront offering nationwide delivery across Ghana. Customers can buy iPhones, MacBooks, iPads, Apple Watches, and accessories outright, or initiate an iPhone trade-in ("Swap") inquiry, with cart checkout converting directly into a pre-filled WhatsApp order message. The seller's WhatsApp number is managed in `data/config.js`.
+JerryDEALS is a Kumasi (KNUST)-based device storefront offering nationwide delivery across Ghana. Customers can buy iPhones, MacBooks, iPads, and Android phones outright, or initiate an iPhone trade-in ("Swap") inquiry, with cart checkout converting directly into a pre-filled WhatsApp order message. The seller's WhatsApp number is managed in `data/config.js`.
 
 The visual direction blends Apple's clean white-canvas product presentation and restrained typography with JerryDEALS's sea-blue brand identity. Pages stay predominantly white and light neutral (`#FFFFFF` and `#F2F3FA`) with generous breathing room, reserving sea blue for primary actions, active states, and selective brand accents.
 
