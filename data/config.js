@@ -7,16 +7,15 @@ window.JERRYDEALS_CONFIG = {
   whatsappNumber: '233503996131',
   whatsappDisplay: '+233 50 399 6131',
   currencySymbol: 'GH₵',
-  heroProductId: 'iphone-16-pro',
+  heroProductId: 'iphone-18-pro',
   heroImage: 'assets/hero/hero-featured.svg',
   mobileHeroImage: 'assets/hero/hero-mobile.webp',
   placeholderImage: 'assets/placeholders/product-placeholder.svg',
   heroPlaceholderImage: 'assets/placeholders/hero-placeholder.svg',
   categories: [
     { id: 'iphone', label: 'iPhone' },
-    { id: 'macbook', label: 'MacBook' },
+    { id: 'android', label: 'Android' },
     { id: 'ipad', label: 'iPad' },
-    { id: 'watch', label: 'Apple Watch' },
-    { id: 'accessories', label: 'Accessories' }
+    { id: 'macbook', label: 'MacBook' }
   ]
 };
