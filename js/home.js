@@ -36,7 +36,7 @@
       var heroSwapLink = document.getElementById('hero-swap-link');
       if (heroTitle) heroTitle.textContent = heroProduct.name;
       if (heroShopLink) {
-        heroShopLink.href = 'product-details.html?id=' + encodeURIComponent(heroProduct.id);
+        heroShopLink.href = 'products.html#iphone';
       }
       if (heroSwapLink) {
         if (heroProduct.category === 'iphone' && heroProduct.supportsSwap) {
@@ -48,11 +48,16 @@
       }
     }
 
-    // 2. Category Bento images synced with centralized product images
+    // 2. Category Bento images (prefer configured Stitch category images, then first product image)
+    var categoryImages = config.categoryImages || {};
     document.querySelectorAll('[data-category-img]').forEach(function (imgEl) {
       var catId = imgEl.getAttribute('data-category-img');
-      var match = products.find(function (p) { return p.category === catId; });
-      imgEl.src = match ? Store.getProductImage(match, 0) : Store.placeholderUrl(false);
+      if (categoryImages[catId]) {
+        imgEl.src = Store.assetUrl(categoryImages[catId], false);
+      } else {
+        var match = products.find(function (p) { return p.category === catId; });
+        imgEl.src = match ? Store.getProductImage(match, 0) : Store.placeholderUrl(false);
+      }
       imgEl.onerror = function () {
         Store.handleImageError(imgEl, false);
       };
