@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" fill="none" role="img" aria-label="iPhone 16 Pro placeholder image">
+  <rect width="400" height="320" rx="20" fill="#F5F7FA"/>
+  <rect x="148" y="34" width="104" height="206" rx="20" fill="#FFFFFF" stroke="#004E8B" stroke-width="2.5"/>
+  <rect x="156" y="42" width="88" height="190" rx="14" fill="#DDF1FC" fill-opacity="0.55"/>
+  <rect x="183" y="48" width="34" height="8" rx="4" fill="#004E8B"/>
+  <rect x="163" y="54" width="32" height="32" rx="8" fill="#FFFFFF" stroke="#0A66B2" stroke-width="1.5"/>
+  <circle cx="173" cy="64" r="4.5" fill="#004E8B" fill-opacity="0.25" stroke="#004E8B" stroke-width="1.5"/>
+  <circle cx="185" cy="70" r="4.5" fill="#004E8B" fill-opacity="0.25" stroke="#004E8B" stroke-width="1.5"/>
+  <circle cx="173" cy="76" r="4.5" fill="#004E8B" fill-opacity="0.25" stroke="#004E8B" stroke-width="1.5"/>
+  <text x="200" y="268" text-anchor="middle" font-family="Mulish, system-ui, sans-serif" font-size="14" font-weight="700" fill="#191C21">iPhone 16 Pro</text>
+  <text x="200" y="288" text-anchor="middle" font-family="Instrument Sans, system-ui, sans-serif" font-size="12" fill="#717782">Image Placeholder · iPhone</text>
+</svg>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Card — JerryDEALS — Apple Storefront Design System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style>
+    :where(body) { background-color: #ffffff; color: #191C21; }
+    :where(body > header > p, body > section > p) { color: #414751; }
+  </style>
+</head>
+<body class="p-gutter-xl max-w-5xl mx-auto bg-light-surface text-light-on-surface font-body">
+
+  <header class="mb-section">
+    <h1 class="font-headline text-headline-lg text-light-on-surface mb-gutter-sm">Card</h1>
+    <p class="font-body text-body-md text-light-on-surface-variant">
+      Clean, Apple-inspired product and category cards with subtle lift-up motion on hover.
+    </p>
+  </header>
+
+  <section class="mb-section">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-gutter-xs">elevated</h2>
+    <p class="font-body text-body-md text-light-on-surface-variant mb-gutter-lg">
+      Use for editorial highlights and feature callouts without inline action buttons.
+    </p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+      <!-- COMPONENT: card-elevated -->
+      <article
+        data-component-id="card-elevated"
+        data-component-type="card"
+        data-component-variant="elevated"
+        class="flex flex-col justify-between p-gutter-lg rounded-xl bg-light-surface-container-low border border-light-outline-variant transition-transform duration-card-lift ease-card-lift hover:-translate-y-1"
+      >
+        <header class="mb-gutter-md">
+          <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Nationwide Delivery</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Kumasi (KNUST) &amp; all 16 regions</p>
+        </header>
+        <div>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Fast, insured dispatch straight to your doorstep with WhatsApp order tracking.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="mb-section">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-gutter-xs">action</h2>
+    <p class="font-body text-body-md text-light-on-surface-variant mb-gutter-lg">
+      Use for product catalog cards: displays product photo, title, concise specs, price, and Buy (plus Swap for iPhones).
+    </p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+      <!-- COMPONENT: card-action -->
+      <article
+        data-component-id="card-action"
+        data-component-type="card"
+        data-component-variant="action"
+        class="flex flex-col justify-between p-gutter-lg rounded-xl bg-light-surface border border-light-outline-variant shadow-sm transition-transform duration-card-lift ease-card-lift hover:-translate-y-1 hover:shadow-md"
+      >
+        <div class="flex flex-col gap-gutter-md">
+          <div class="w-full h-48 rounded-lg bg-light-surface-container-low flex items-center justify-center overflow-hidden">
+            <span class="material-symbols-outlined text-display-lg text-light-outline" aria-hidden="true">smartphone</span>
+          </div>
+          <header class="flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">iPhone 16 Pro</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">256GB · Titanium Blue · 100% Battery</p>
+          </header>
+          <p class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">GH₵ 14,500</p>
+        </div>
+        <footer class="mt-gutter-lg flex items-center gap-gutter-sm">
+          <button type="button" class="flex-1 inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-sea-blue transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Buy</span>
+          </button>
+          <button type="button" class="flex-1 inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-low text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-sky-tint transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Swap</span>
+          </button>
+        </footer>
+      </article>
+    </div>
+  </section>
+
+  <section class="mb-section">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-gutter-xs">interactive</h2>
+    <p class="font-body text-body-md text-light-on-surface-variant mb-gutter-lg">
+      Use for clickable category tiles in the storefront browse grid.
+    </p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+      <!-- COMPONENT: card-interactive -->
+      <a
+        href="#iphone"
+        data-component-id="card-interactive"
+        data-component-type="card"
+        data-component-variant="interactive"
+        class="group flex items-center justify-between p-gutter-lg rounded-xl bg-light-surface-container-low border border-light-outline-variant transition-transform duration-card-lift ease-card-lift hover:-translate-y-1"
+      >
+        <header>
+          <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">iPhone</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Buy or Swap · 14 models</p>
+        </header>
+        <span class="w-10 h-10 rounded-full bg-light-surface flex items-center justify-center text-light-on-surface group-hover:bg-light-primary group-hover:text-light-on-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+</body>
+</html>

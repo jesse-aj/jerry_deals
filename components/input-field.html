@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Input Field — JerryDEALS — Apple Storefront Design System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style>
+    :where(body) { background-color: #ffffff; color: #191C21; }
+    :where(body > header > p, body > section > p) { color: #414751; }
+  </style>
+</head>
+<body class="p-gutter-xl max-w-5xl mx-auto bg-light-surface text-light-on-surface font-body">
+
+  <header class="mb-section">
+    <h1 class="font-headline text-headline-lg text-light-on-surface mb-gutter-sm">Input Field</h1>
+    <p class="font-body text-body-md text-light-on-surface-variant">
+      Form controls for the iPhone Swap trade-in inquiry and catalog search.
+    </p>
+  </header>
+
+  <section class="mb-section">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-gutter-xs">text</h2>
+    <p class="font-body text-body-md text-light-on-surface-variant mb-gutter-lg">
+      Use for standard text and numeric entries in the Phone Swap inquiry form.
+    </p>
+    <div class="max-w-md">
+      <!-- COMPONENT: input-field-text -->
+      <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Battery Health (%)</span>
+        <input
+          type="text"
+          placeholder="e.g. 88%"
+          aria-describedby="input-field-text-1-hint"
+          class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change"
+        >
+        <span id="input-field-text-1-hint" class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Check Settings &gt; Battery &gt; Battery Health &amp; Charging</span>
+      </label>
+    </div>
+  </section>
+
+  <section class="mb-section">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-gutter-xs">with-icon</h2>
+    <p class="font-body text-body-md text-light-on-surface-variant mb-gutter-lg">
+      Use for catalog search or phone number inputs with a leading icon cue.
+    </p>
+    <div class="max-w-md">
+      <!-- COMPONENT: input-field-icon -->
+      <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Search Apple products</span>
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined absolute left-3 text-title-md text-light-outline pointer-events-none" aria-hidden="true">search</span>
+          <input
+            type="search"
+            placeholder="iPhone 16 Pro, MacBook Air, Watch..."
+            class="w-full pl-10 pr-gutter-md py-gutter-sm rounded-full bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none transition-colors duration-state-change"
+          >
+        </div>
+      </label>
+    </div>
+  </section>
+
+</body>
+</html>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" fill="none" role="img" aria-label="MacBook Air 13 M3 placeholder image">
+  <rect width="400" height="320" rx="20" fill="#F5F7FA"/>
+  <rect x="92" y="58" width="216" height="142" rx="12" fill="#FFFFFF" stroke="#004E8B" stroke-width="2.5"/>
+  <rect x="102" y="68" width="196" height="122" rx="6" fill="#DDF1FC" fill-opacity="0.6"/>
+  <rect x="184" y="68" width="32" height="6" rx="2" fill="#004E8B"/>
+  <path d="M68 206h264l-12 16H80l-12-16z" fill="#E1E2E9" stroke="#004E8B" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="176" y="206" width="48" height="4" rx="2" fill="#717782"/>
+  <text x="200" y="264" text-anchor="middle" font-family="Mulish, system-ui, sans-serif" font-size="14" font-weight="700" fill="#191C21">MacBook Air 13&quot; M3</text>
+  <text x="200" y="284" text-anchor="middle" font-family="Instrument Sans, system-ui, sans-serif" font-size="12" fill="#717782">Image Placeholder · MacBook</text>
+</svg>

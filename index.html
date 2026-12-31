@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JerryDEALS — Apple Storefront</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="page-home min-h-screen bg-light-surface text-light-on-surface font-body antialiased flex flex-col">
+
+  <!-- Shared Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+    <div class="topbar max-w-7xl mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <a href="index.html" class="header-logo flex items-center shrink-0">
+        <img src="assets/brand/jerrydeals-logo.png" alt="JerryDEALS" class="h-10 w-auto object-contain">
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+        <a href="index.html" class="font-label text-label-lg text-light-primary" data-design-text-token="label-lg">Store</a>
+        <a href="products.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Catalog</a>
+        <a href="products.html#iphone" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">iPhone</a>
+        <a href="products.html#other" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Other Apple Products</a>
+        <a href="swap.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Swap</a>
+      </nav>
+
+      <div class="header-controls flex items-center gap-gutter-sm">
+        <a href="products.html#search" aria-label="Search products" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="header-search inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+        </a>
+        <button id="open-bag-btn" type="button" aria-label="Open shopping bag" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+          <span id="bag-count-badge" class="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center tabular-nums" data-design-text-token="label-sm">0</span>
+        </button>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-panel" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change">
+          <span id="mobile-menu-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <button id="mobile-nav-backdrop" type="button" aria-label="Close navigation menu" hidden></button>
+    <nav id="mobile-nav-panel" aria-label="Mobile navigation" hidden>
+      <div class="mobile-nav-heading">
+        <a href="index.html" class="inline-flex items-center"><img src="assets/brand/jerrydeals-logo.png" alt="JerryDEALS" class="h-7 w-auto"></a>
+        <button id="mobile-menu-close" type="button" aria-label="Close navigation menu" class="mobile-nav-close"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+      </div>
+      <p class="mobile-nav-label">Our Categories</p>
+      <a href="index.html" aria-current="page" class="mobile-nav-link is-current"><span class="material-symbols-outlined" aria-hidden="true">storefront</span><span>Store Home</span><span class="material-symbols-outlined mobile-nav-chevron" aria-hidden="true">chevron_right</span></a>
+      <a href="products.html#iphone" class="mobile-nav-link"><span class="material-symbols-outlined" aria-hidden="true">smartphone</span><span>iPhone</span><span class="material-symbols-outlined mobile-nav-chevron" aria-hidden="true">chevron_right</span></a>
+      <a href="products.html#other" class="mobile-nav-link"><span class="material-symbols-outlined" aria-hidden="true">laptop_mac</span><span>Other Apple Products</span><span class="material-symbols-outlined mobile-nav-chevron" aria-hidden="true">chevron_right</span></a>
+      <a href="swap.html" class="mobile-nav-link"><span class="material-symbols-outlined" aria-hidden="true">swap_horiz</span><span>Swap Your iPhone</span><span class="material-symbols-outlined mobile-nav-chevron" aria-hidden="true">chevron_right</span></a>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero Section -->
+    <section id="home-hero-section" class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg pt-gutter-lg">
+      <div class="relative overflow-hidden rounded-xl bg-light-inverse-surface min-h-[460px] flex items-center">
+        <img
+          id="hero-img"
+          src="assets/hero/hero-featured.svg"
+          alt="iPhone 16 Pro Titanium Blue"
+          class="absolute inset-0 w-full h-full object-cover object-right"
+        >
+        <img id="hero-mobile-img" src="assets/hero/hero-mobile.webp" alt="" aria-hidden="true" class="hero-mobile-image absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-r from-light-inverse-surface via-light-inverse-surface/85 to-transparent"></div>
+        <div class="relative z-10 max-w-xl p-gutter-xl md:p-section flex flex-col gap-gutter-md">
+          <span class="font-label text-label-md uppercase tracking-wider text-cyan-accent" data-design-text-token="label-md">New Arrival · Kumasi &amp; Nationwide</span>
+          <h1 id="hero-title" class="font-headline text-display-lg-mobile md:text-display-lg text-light-inverse-on-surface text-balance" data-design-text-token="display-lg">iPhone 16 Pro</h1>
+          <p class="font-title text-title-lg text-light-inverse-on-surface" data-design-text-token="title-lg">More Power. More Possibilities.</p>
+          <p class="font-body text-body-md text-light-inverse-on-surface/80 text-pretty max-w-prose" data-design-text-token="body-md">
+            Buy outright or swap your current iPhone with JerryDEALS. Factory unlocked, verified battery health, and Nationwide Delivery | Pickup Available in Kumasi.
+          </p>
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+            <a id="hero-shop-link" href="product-details.html?id=iphone-16-pro" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-sea-blue transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Shop Now</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a id="hero-swap-link" href="swap.html?target=iphone-16-pro" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-low text-light-primary font-label text-label-lg hover:bg-sky-tint transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Swap Your iPhone</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Store Highlights Strip -->
+    <section id="store-highlights" class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl">
+      <div class="highlights-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+        <div class="flex items-center gap-gutter-md p-gutter-md rounded-lg bg-light-surface-container-low">
+          <span class="w-10 h-10 rounded-full bg-sky-tint text-light-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_shipping</span>
+          </span>
+          <div>
+            <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Nationwide Delivery</p>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Nationwide Delivery | Pickup Available in Kumasi.</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md p-gutter-md rounded-lg bg-light-surface-container-low">
+          <span class="w-10 h-10 rounded-full bg-sky-tint text-light-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">swap_horiz</span>
+          </span>
+          <div>
+            <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Easy iPhone Swap</p>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Seller-reviewed trade-in quotes through WhatsApp</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md p-gutter-md rounded-lg bg-light-surface-container-low">
+          <span class="w-10 h-10 rounded-full bg-sky-tint text-light-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat</span>
+          </span>
+          <div>
+            <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Secure WhatsApp Checkout</p>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Complete purchase and payment arrangements securely through WhatsApp.</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md p-gutter-md rounded-lg bg-light-surface-container-low">
+          <span class="w-10 h-10 rounded-full bg-sky-tint text-light-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">verified</span>
+          </span>
+          <div>
+            <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Tested Apple Gear</p>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Verified battery &amp; original parts</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Bento Grid -->
+    <section id="home-category-section" class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg">
+      <div class="flex items-baseline justify-between mb-gutter-lg">
+        <div>
+          <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Shop by Category</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Explore iPhones, MacBooks, iPads, Watches, and essential Apple accessories.</p>
+        </div>
+        <a href="products.html" class="font-label text-label-lg text-light-primary hover:underline inline-flex items-center gap-gutter-xs" data-design-text-token="label-lg">
+          <span>View All</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter-lg items-stretch">
+        <a href="products.html#iphone" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group md:col-span-2 flex flex-col justify-between p-gutter-lg rounded-xl bg-light-primary text-light-on-primary transition-transform duration-card-lift ease-card-lift hover:-translate-y-1">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">iPhone</h3>
+              <p class="font-body text-body-md text-light-on-primary-container" data-design-text-token="body-md">Buy outright or Swap your current iPhone</p>
+            </div>
+            <span class="w-10 h-10 rounded-full bg-light-surface text-light-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </span>
+          </div>
+          <div class="mt-gutter-lg h-44 rounded-lg bg-light-surface-container-low overflow-hidden flex items-center justify-center">
+            <img data-category-img="iphone" src="assets/products/iphones/iphone-16-pro.svg" alt="iPhone lineup" class="w-full h-full object-contain">
+          </div>
+        </a>
+
+        <a href="products.html#macbook" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col justify-between p-gutter-lg rounded-xl bg-light-surface-container-low border border-light-outline-variant transition-transform duration-card-lift ease-card-lift hover:-translate-y-1">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">MacBook</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">M3 Air &amp; Pro</p>
+            </div>
+            <span class="w-9 h-9 rounded-full bg-light-surface text-light-on-surface group-hover:bg-light-primary group-hover:text-light-on-primary flex items-center justify-center transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </span>
+          </div>
+          <div class="mt-gutter-md h-40 rounded-lg overflow-hidden flex items-center justify-center">
+            <img data-category-img="macbook" src="assets/products/macbooks/macbook-air-13-m3.svg" alt="MacBook Air" class="w-full h-full object-contain">
+          </div>
+        </a>
+
+        <div class="grid grid-rows-2 gap-gutter-lg">
+          <a href="products.html#ipad" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex items-center justify-between p-gutter-md rounded-xl bg-light-surface-container-low border border-light-outline-variant transition-transform duration-card-lift ease-card-lift hover:-translate-y-1">
+            <div>
+              <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">iPad</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Air &amp; Pro</p>
+            </div>
+            <img data-category-img="ipad" src="assets/products/ipads/ipad-air-11-m2.svg" alt="iPad Air" class="w-20 h-20 rounded-md object-contain">
+          </a>
+
+          <a href="products.html#watch" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex items-center justify-between p-gutter-md rounded-xl bg-light-surface-container-low border border-light-outline-variant transition-transform duration-card-lift ease-card-lift hover:-translate-y-1">
+            <div>
+              <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Watch &amp; Audio</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Series 10 &amp; AirPods</p>
+            </div>
+            <img data-category-img="watch" src="assets/products/watches/apple-watch-series-10.svg" alt="Apple Watch" class="w-20 h-20 rounded-md object-contain">
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Apple Products (Populated dynamically from data/products.js) -->
+    <section id="desktop-home-featured" class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-section">
+      <div class="flex items-baseline justify-between mb-gutter-lg">
+        <div>
+          <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Popular Now</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Buy directly through WhatsApp, add products to your bag, or request a seller-reviewed iPhone swap.</p>
+        </div>
+        <a href="products.html" class="font-label text-label-lg text-light-primary hover:underline inline-flex items-center gap-gutter-xs" data-design-text-token="label-lg">
+          <span>Browse Catalog</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+
+      <div id="home-featured-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch"></div>
+    </section>
+
+    <div id="mobile-home-products" aria-label="Featured products">
+      <section class="mobile-home-row home-iphone-carousel">
+        <div class="mobile-carousel-heading">
+          <h2 class="font-headline text-headline-lg text-light-on-surface">iPhone. <span>Buy or swap.</span></h2>
+          <div class="mobile-carousel-controls">
+            <button type="button" data-carousel-track="home-iphone-track" data-carousel-direction="previous" aria-label="Previous iPhones" class="carousel-arrow"><span class="material-symbols-outlined" aria-hidden="true">chevron_left</span></button>
+            <button type="button" data-carousel-track="home-iphone-track" data-carousel-direction="next" aria-label="Next iPhones" class="carousel-arrow"><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></button>
+          </div>
+        </div>
+        <div id="home-iphone-track" class="mobile-product-track"></div>
+      </section>
+      <section class="mobile-home-row home-other-carousel">
+        <div class="mobile-carousel-heading">
+          <h2 class="font-headline text-headline-lg text-light-on-surface">Other Apple Products. <span>Mac, iPad &amp; Watch.</span></h2>
+          <div class="mobile-carousel-controls">
+            <button type="button" data-carousel-track="home-other-track" data-carousel-direction="previous" aria-label="Previous other products" class="carousel-arrow"><span class="material-symbols-outlined" aria-hidden="true">chevron_left</span></button>
+            <button type="button" data-carousel-track="home-other-track" data-carousel-direction="next" aria-label="Next other products" class="carousel-arrow"><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></button>
+          </div>
+        </div>
+        <div id="home-other-track" class="mobile-product-track"></div>
+      </section>
+    </div>
+
+    <!-- JerryDEALS Swap Banner -->
+    <section class="home-swap-banner max-w-7xl mx-auto px-gutter-md md:px-gutter-lg pb-section">
+      <div class="rounded-xl bg-sky-tint border border-light-outline-variant p-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="max-w-2xl flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-primary uppercase tracking-wider" data-design-text-token="label-md">JerryDEALS Trade-In</span>
+          <h2 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Need a new gadget? Get a seller-reviewed iPhone swap quote.</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Tell us your current iPhone model, storage, battery health, and condition. The seller will review your details and respond with a valuation on WhatsApp.
+          </p>
+        </div>
+        <a href="swap.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-sea-blue transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">swap_horiz</span>
+          <span data-design-text-token="label-lg">Start Swap Inquiry</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="site-footer bg-light-surface-container-low border-t border-light-outline-variant py-gutter-xl">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg grid grid-cols-1 md:grid-cols-4 gap-gutter-xl">
+      <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+        <a href="index.html" class="inline-flex items-center w-fit">
+          <img src="assets/brand/jerrydeals-logo.png" alt="JerryDEALS" class="h-9 w-auto object-contain">
+        </a>
+        <p class="font-body text-body-md text-light-on-surface-variant max-w-prose" data-design-text-token="body-md">
+          Swap, Buy or Sell your iPhone, MacBook, iPad, Apple Watch and accessories at affordable prices. Nationwide Delivery | Pickup Available in Kumasi.
+        </p>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Store</span>
+        <a href="products.html#iphone" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="body-md">iPhone</a>
+        <a href="products.html#macbook" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="body-md">MacBook</a>
+        <a href="products.html#ipad" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="body-md">iPad &amp; Watch</a>
+        <a href="swap.html" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="body-md">iPhone Swap</a>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Contact &amp; Delivery</span>
+        <span class="font-mono text-mono-md text-light-primary tabular-nums" data-whatsapp-display data-design-text-token="mono-md"></span>
+        <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Nationwide Delivery | Pickup Available in Kumasi.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Shopping Bag Drawer -->
+  <div id="bag-overlay" class="fixed inset-0 z-50 bg-light-scrim/40 flex justify-end" hidden>
+    <aside role="dialog" aria-modal="true" aria-labelledby="bag-drawer-title" data-component-id="drawer-right" data-component-type="drawer" data-component-variant="right" class="w-full max-w-md bg-light-surface text-light-on-surface h-full flex flex-col justify-between shadow-2xl">
+      <header class="flex items-center justify-between px-gutter-lg py-gutter-md border-b border-light-outline-variant">
+        <h2 id="bag-drawer-title" class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Your Bag (<span id="bag-drawer-count">0</span>)</h2>
+        <button id="close-bag-btn" type="button" aria-label="Close shopping bag" class="w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container-high flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div id="bag-items-list" class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md"></div>
+
+      <footer class="p-gutter-lg border-t border-light-outline-variant bg-light-surface-container-low flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Subtotal</span>
+            <span id="bag-subtotal" class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">GH₵ 0</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Delivery (Nationwide)</span>
+            <span class="font-body text-body-md text-light-primary" data-design-text-token="body-md">Confirmed on WhatsApp</span>
+          </div>
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant">
+            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Estimated Total</span>
+            <span id="bag-total" class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">GH₵ 0</span>
+          </div>
+        </div>
+        <button id="whatsapp-checkout-btn" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-sea-blue transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Proceed to Checkout on WhatsApp</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </button>
+        <button id="continue-browsing-btn" type="button" class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-light-surface text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-sky-tint transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Continue Browsing</span>
+        </button>
+        <div id="whatsapp-preview" class="p-gutter-sm rounded-md bg-sky-tint text-light-on-surface font-body text-label-sm" hidden></div>
+      </footer>
+    </aside>
+  </div>
+
+  <script src="data/config.js"></script>
+  <script src="data/products.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/bag.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JerryDEALS — iPhone Swap Inquiry</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="page-swap min-h-screen bg-light-surface text-light-on-surface font-body antialiased flex flex-col">
+
+  <!-- Shared Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+    <div class="topbar max-w-7xl mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <a id="swap-mobile-back" href="index.html" aria-label="Back to store" class="mobile-back-link"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span></a>
+      <a href="index.html" class="header-logo flex items-center shrink-0">
+        <img src="assets/brand/jerrydeals-logo.png" alt="JerryDEALS" class="h-10 w-auto object-contain">
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+        <a href="index.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Store</a>
+        <a href="products.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Catalog</a>
+        <a href="products.html#iphone" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">iPhone</a>
+        <a href="products.html#other" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Other Apple Products</a>
+        <a href="swap.html" class="font-label text-label-lg text-light-primary" data-design-text-token="label-lg">Swap</a>
+      </nav>
+
+      <div class="header-controls flex items-center gap-gutter-sm">
+        <a href="products.html#search" aria-label="Search products" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="header-search inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+        </a>
+        <button id="open-bag-btn" type="button" aria-label="Open shopping bag" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+          <span id="bag-count-badge" class="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center tabular-nums" data-design-text-token="label-sm">0</span>
+        </button>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-panel" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change">
+          <span id="mobile-menu-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Panel -->
+    <nav id="mobile-nav-panel" aria-label="Mobile navigation" class="md:hidden border-t border-light-outline-variant bg-light-surface px-gutter-md py-gutter-md flex flex-col gap-gutter-sm" hidden>
+      <a href="index.html" class="px-gutter-md py-gutter-xs rounded-md font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary" data-design-text-token="label-lg">Store</a>
+      <a href="products.html" class="px-gutter-md py-gutter-xs rounded-md font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary" data-design-text-token="label-lg">Catalog</a>
+      <a href="products.html#iphone" class="px-gutter-md py-gutter-xs rounded-md font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary" data-design-text-token="label-lg">iPhone</a>
+      <a href="products.html#other" class="px-gutter-md py-gutter-xs rounded-md font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary" data-design-text-token="label-lg">Other Apple Products</a>
+      <a href="swap.html" class="px-gutter-md py-gutter-xs rounded-md bg-sky-tint font-label text-label-lg text-light-primary" data-design-text-token="label-lg">Swap</a>
+    </nav>
+  </header>
+
+  <main class="swap-main flex-1 max-w-3xl w-full mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl">
+    <div class="mb-gutter-xl flex flex-col gap-gutter-xs">
+      <span class="inline-flex w-fit px-gutter-sm py-gutter-xs rounded-full bg-sky-tint text-light-primary font-label text-label-sm" data-design-text-token="label-sm">iPhone Trade-In</span>
+      <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">iPhone Swap Inquiry</h1>
+      <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+        Share your current iPhone's details below. The seller will manually review your phone information and reply with a valuation on WhatsApp. If you choose a photo, attach it in the WhatsApp chat after it opens.
+      </p>
+    </div>
+
+    <form id="swap-form" class="swap-form p-gutter-xl rounded-xl bg-light-surface border border-light-outline-variant shadow-sm flex flex-col gap-gutter-lg">
+      <!-- Target Upgrade Device (Populated dynamically from swap-eligible products in data/products.js) -->
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">iPhone You Want to Upgrade To</span>
+        <select id="swap-target" required class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:bg-light-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"></select>
+      </label>
+
+      <!-- Current iPhone Model & Storage -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Your Current iPhone Model</span>
+          <select id="swap-model" required class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:bg-light-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            <option value="iPhone 15 Pro">iPhone 15 Pro</option>
+            <option value="iPhone 14 Pro Max">iPhone 14 Pro Max</option>
+            <option value="iPhone 14 Pro">iPhone 14 Pro</option>
+            <option value="iPhone 13 Pro Max">iPhone 13 Pro Max</option>
+            <option value="iPhone 13">iPhone 13</option>
+            <option value="iPhone 12 Pro">iPhone 12 Pro</option>
+            <option value="iPhone 11">iPhone 11</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Storage Capacity</span>
+          <select id="swap-storage" required class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:bg-light-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            <option value="64GB">64GB</option>
+            <option value="128GB" selected>128GB</option>
+            <option value="256GB">256GB</option>
+            <option value="512GB">512GB</option>
+            <option value="1TB">1TB</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- Battery Health & Physical Condition -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Battery Health (%)</span>
+          <input id="swap-battery" type="number" min="1" max="100" step="1" required placeholder="e.g. 88" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface focus:bg-light-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Settings &gt; Battery &gt; Battery Health</span>
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Physical Condition</span>
+          <select id="swap-condition" required class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:bg-light-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            <option value="Mint / Like New (No scratches)">Mint / Like New (No scratches)</option>
+            <option value="Good (Light signs of use)">Good (Light signs of use)</option>
+            <option value="Fair (Visible scuffs or dents)">Fair (Visible scuffs or dents)</option>
+            <option value="Cracked Screen or Back Glass">Cracked Screen or Back Glass</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- Replaced Parts -->
+      <fieldset class="flex flex-col gap-gutter-sm">
+        <legend class="font-label text-label-md text-light-on-surface mb-gutter-xs" data-design-text-token="label-md">Replaced Parts (Select all that apply)</legend>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+          <label class="flex items-center gap-gutter-xs p-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-low cursor-pointer">
+            <input type="checkbox" name="replaced" value="None (All Original)" checked class="rounded text-light-primary focus:ring-light-primary">
+            <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">All Original</span>
+          </label>
+          <label class="flex items-center gap-gutter-xs p-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-low cursor-pointer">
+            <input type="checkbox" name="replaced" value="Screen Replaced" class="rounded text-light-primary focus:ring-light-primary">
+            <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Screen</span>
+          </label>
+          <label class="flex items-center gap-gutter-xs p-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-low cursor-pointer">
+            <input type="checkbox" name="replaced" value="Battery Replaced" class="rounded text-light-primary focus:ring-light-primary">
+            <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Battery</span>
+          </label>
+          <label class="flex items-center gap-gutter-xs p-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-low cursor-pointer">
+            <input type="checkbox" name="replaced" value="Back Glass / Camera" class="rounded text-light-primary focus:ring-light-primary">
+            <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Back / Camera</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Existing Faults -->
+      <fieldset class="flex flex-col gap-gutter-sm">
+        <legend class="font-label text-label-md text-light-on-surface mb-gutter-xs" data-design-text-token="label-md">Existing Faults</legend>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-sm">
+          <label class="flex items-center gap-gutter-xs p-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-low cursor-pointer">
+            <input type="checkbox" name="faults" value="No Faults" checked class="rounded text-light-primary focus:ring-light-primary">
+            <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">No Faults</span>
+          </label>
+          <label class="flex items-center gap-gutter-xs p-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-low cursor-pointer">
+            <input type="checkbox" name="faults" value="Face ID Issue" class="rounded text-light-primary focus:ring-light-primary">
+            <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Face ID Issue</span>
+          </label>
+          <label class="flex items-center gap-gutter-xs p-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-low cursor-pointer">
+            <input type="checkbox" name="faults" value="True Tone Missing" class="rounded text-light-primary focus:ring-light-primary">
+            <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">True Tone Missing</span>
+          </label>
+          <label class="flex items-center gap-gutter-xs p-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-low cursor-pointer">
+            <input type="checkbox" name="faults" value="Speaker / Mic Issue" class="rounded text-light-primary focus:ring-light-primary">
+            <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Speaker / Mic</span>
+          </label>
+          <label class="flex items-center gap-gutter-xs p-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-low cursor-pointer">
+            <input type="checkbox" name="faults" value="Charging Port Issue" class="rounded text-light-primary focus:ring-light-primary">
+            <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Charging Port</span>
+          </label>
+        </div>
+        <textarea id="swap-notes" rows="2" placeholder="Any other notes about your phone (optional)..." class="w-full mt-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none"></textarea>
+      </fieldset>
+
+      <!-- Upload Device Photo -->
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Upload Photo of Your iPhone</span>
+        <label class="flex flex-col sm:flex-row items-center justify-between gap-gutter-md p-gutter-md rounded-lg border border-dashed border-light-primary bg-light-surface-container-low hover:bg-sky-tint/40 cursor-pointer transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-11 h-11 rounded-full bg-sky-tint text-light-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_a_photo</span>
+            </span>
+            <div>
+              <p id="swap-upload-filename" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Choose a clear photo of your iPhone</p>
+              <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">JPG or PNG · Front &amp; back condition helps us quote faster</p>
+            </div>
+          </div>
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface border border-light-outline-variant font-label text-label-md text-light-primary shrink-0" data-design-text-token="label-md">Browse File</span>
+          <input id="swap-photo-input" type="file" accept="image/*" class="sr-only">
+        </label>
+        <div id="swap-photo-preview-wrap" class="mt-gutter-xs flex items-center gap-gutter-md p-gutter-sm rounded-lg bg-light-surface-container-low border border-light-outline-variant" hidden>
+          <img id="swap-photo-preview" src="" alt="Uploaded iPhone preview" class="w-16 h-16 rounded-md object-cover">
+          <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Photo attached for your trade-in review.</p>
+        </div>
+      </div>
+
+      <!-- Customer Location -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Your Name</span>
+          <input id="swap-name" type="text" autocomplete="name" minlength="2" required placeholder="e.g. Kwame Mensah" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+        </label>
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">City / Delivery Location</span>
+          <input id="swap-location" type="text" autocomplete="address-level2" minlength="2" required placeholder="e.g. Kumasi or Accra" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:bg-light-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+        </label>
+      </div>
+
+      <button type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-sea-blue transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">swap_horiz</span>
+        <span data-design-text-token="label-lg">Send Swap on WhatsApp</span>
+      </button>
+
+      <div id="swap-whatsapp-preview" class="p-gutter-md rounded-lg bg-sky-tint text-light-on-surface font-body text-body-md" hidden></div>
+    </form>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="site-footer bg-light-surface-container-low border-t border-light-outline-variant py-gutter-xl">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg grid grid-cols-1 md:grid-cols-4 gap-gutter-xl">
+      <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+        <a href="index.html" class="inline-flex items-center w-fit">
+          <img src="assets/brand/jerrydeals-logo.png" alt="JerryDEALS" class="h-9 w-auto object-contain">
+        </a>
+        <p class="font-body text-body-md text-light-on-surface-variant max-w-prose" data-design-text-token="body-md">
+          Swap, Buy or Sell your iPhone, MacBook, iPad, Apple Watch and accessories at affordable prices. Nationwide Delivery | Pickup Available in Kumasi.
+        </p>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Store</span>
+        <a href="products.html#iphone" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="body-md">iPhone</a>
+        <a href="products.html#macbook" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="body-md">MacBook</a>
+        <a href="products.html#ipad" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="body-md">iPad &amp; Watch</a>
+        <a href="swap.html" class="font-body text-body-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="body-md">iPhone Swap</a>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Contact &amp; Delivery</span>
+        <span class="font-mono text-mono-md text-light-primary tabular-nums" data-whatsapp-display data-design-text-token="mono-md"></span>
+        <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Nationwide Delivery | Pickup Available in Kumasi.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Shopping Bag Drawer -->
+  <div id="bag-overlay" class="fixed inset-0 z-50 bg-light-scrim/40 flex justify-end" hidden>
+    <aside role="dialog" aria-modal="true" aria-labelledby="bag-drawer-title" data-component-id="drawer-right" data-component-type="drawer" data-component-variant="right" class="w-full max-w-md bg-light-surface text-light-on-surface h-full flex flex-col justify-between shadow-2xl">
+      <header class="flex items-center justify-between px-gutter-lg py-gutter-md border-b border-light-outline-variant">
+        <h2 id="bag-drawer-title" class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Your Bag (<span id="bag-drawer-count">0</span>)</h2>
+        <button id="close-bag-btn" type="button" aria-label="Close shopping bag" class="w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container-high flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <div id="bag-items-list" class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md"></div>
+      <footer class="p-gutter-lg border-t border-light-outline-variant bg-light-surface-container-low flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Subtotal</span>
+            <span id="bag-subtotal" class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">GH₵ 0</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Delivery (Nationwide)</span>
+            <span class="font-body text-body-md text-light-primary" data-design-text-token="body-md">Confirmed on WhatsApp</span>
+          </div>
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant">
+            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Estimated Total</span>
+            <span id="bag-total" class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">GH₵ 0</span>
+          </div>
+        </div>
+        <button id="whatsapp-checkout-btn" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-sea-blue transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Proceed to Checkout on WhatsApp</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </button>
+        <button id="continue-browsing-btn" type="button" class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-full bg-light-surface text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-sky-tint transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Continue Browsing</span>
+        </button>
+        <div id="whatsapp-preview" class="p-gutter-sm rounded-md bg-sky-tint text-light-on-surface font-body text-label-sm" hidden></div>
+      </footer>
+    </aside>
+  </div>
+
+  <script src="data/config.js"></script>
+  <script src="data/products.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/bag.js"></script>
+  <script src="js/swap-form.js"></script>
+</body>
+</html>
