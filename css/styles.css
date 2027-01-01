@@ -314,16 +314,16 @@ a[href]:active {
   }
 
   #hero-img {
-    display: none;
+    display: block;
+    object-position: 82% center;
   }
 
   #hero-mobile-img {
-    display: block;
-    object-position: center;
+    display: none;
   }
 
   #home-hero-section > div > .absolute.inset-0.bg-gradient-to-r {
-    background: linear-gradient(0deg, rgba(10, 15, 23, 0.88) 0%, rgba(10, 15, 23, 0.2) 74%, rgba(10, 15, 23, 0.03) 100%);
+    background: linear-gradient(0deg, rgba(10, 15, 23, 0.9) 0%, rgba(10, 15, 23, 0.45) 58%, rgba(10, 15, 23, 0.12) 100%);
   }
 
   #home-hero-section > div > .relative.z-10 {
@@ -373,6 +373,7 @@ a[href]:active {
   }
 
   #store-highlights .highlights-grid::-webkit-scrollbar,
+  #home-category-section > .grid::-webkit-scrollbar,
   .mobile-product-track::-webkit-scrollbar,
   #catalog-category-pills::-webkit-scrollbar,
   .detail-mobile-gallery::-webkit-scrollbar {
@@ -384,7 +385,75 @@ a[href]:active {
     scroll-snap-align: start;
   }
 
-  #home-category-section,
+  #home-category-section {
+    padding: 20px 0 8px;
+  }
+
+  #home-category-section > div:first-child {
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding: 0 20px;
+  }
+
+  #home-category-section h2 {
+    font-size: 24px;
+    line-height: 30px;
+  }
+
+  #home-category-section > div:first-child p {
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  #home-category-section > div:first-child > a {
+    flex-shrink: 0;
+    font-size: 13px;
+  }
+
+  #home-category-section > .grid {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 0 20px 10px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  #home-category-section > .grid > .grid {
+    display: contents;
+  }
+
+  #home-category-section > .grid a[data-component-id="card-interactive"] {
+    flex: 0 0 min(72vw, 260px);
+    min-height: 224px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    padding: 16px;
+    scroll-snap-align: start;
+  }
+
+  #home-category-section > .grid a[href="products.html#iphone"] {
+    flex-basis: min(82vw, 300px);
+  }
+
+  #home-category-section > .grid a[href="products.html#iphone"] > div:last-child,
+  #home-category-section > .grid a[href="products.html#macbook"] > div:last-child {
+    margin-top: 12px;
+    height: 124px;
+  }
+
+  #home-category-section > .grid a[href="products.html#ipad"] > img,
+  #home-category-section > .grid a[href="products.html#watch"] > img {
+    width: 100%;
+    height: 124px;
+    margin-top: 12px;
+    padding: 8px;
+    border-radius: 12px;
+    background: #ffffff;
+  }
+
   #desktop-home-featured {
     display: none;
   }
