@@ -50,7 +50,7 @@ window.JERRYDEALS_PRODUCTS = [
     category: 'iphone',
     price: 8800,
     condition: 'Slightly Used',
-    storage: '256GB',
+    storage: '1TB',
     network: 'eSIM Unlocked',
     batteryHealth: '88%',
     colors: ['Black', 'Desert'],
