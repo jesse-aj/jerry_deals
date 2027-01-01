@@ -10,16 +10,20 @@
     var config = Store.getConfig();
     var products = Store.getProducts();
 
-    // 1. Hero section (image fallback + dynamic product links)
-    var heroProduct = Store.getProductById(config.heroProductId) || products[0] || null;
+    // 1. Hero section (image fallback + dynamic title & product links)
+    var heroProduct = Store.getProductById(config.heroProductId)
+      || products.find(function (p) { return p.category === 'iphone'; })
+      || products[0]
+      || null;
+    var heroTitleText = config.heroTitle || (heroProduct ? heroProduct.name : '');
     var heroImg = document.getElementById('hero-img');
     if (heroImg) {
       heroImg.src = Store.assetUrl(config.heroImage, true);
       heroImg.onerror = function () {
         Store.handleImageError(heroImg, true);
       };
-      if (heroProduct) {
-        heroImg.alt = heroProduct.name;
+      if (heroTitleText) {
+        heroImg.alt = heroTitleText;
       }
     }
     var mobileHeroImg = document.getElementById('hero-mobile-img');
@@ -30,21 +34,19 @@
       };
     }
 
-    if (heroProduct) {
-      var heroTitle = document.getElementById('hero-title');
-      var heroShopLink = document.getElementById('hero-shop-link');
-      var heroSwapLink = document.getElementById('hero-swap-link');
-      if (heroTitle) heroTitle.textContent = heroProduct.name;
-      if (heroShopLink) {
-        heroShopLink.href = 'products.html#iphone';
-      }
-      if (heroSwapLink) {
-        if (heroProduct.category === 'iphone' && heroProduct.supportsSwap) {
-          heroSwapLink.href = 'swap.html?target=' + encodeURIComponent(heroProduct.id);
-          heroSwapLink.hidden = false;
-        } else {
-          heroSwapLink.hidden = true;
-        }
+    var heroTitle = document.getElementById('hero-title');
+    var heroShopLink = document.getElementById('hero-shop-link');
+    var heroSwapLink = document.getElementById('hero-swap-link');
+    if (heroTitle && heroTitleText) heroTitle.textContent = heroTitleText;
+    if (heroShopLink) {
+      heroShopLink.href = 'products.html#iphone';
+    }
+    if (heroSwapLink) {
+      if (heroProduct && heroProduct.category === 'iphone' && heroProduct.supportsSwap) {
+        heroSwapLink.href = 'swap.html?target=' + encodeURIComponent(heroProduct.id);
+        heroSwapLink.hidden = false;
+      } else {
+        heroSwapLink.hidden = true;
       }
     }
 

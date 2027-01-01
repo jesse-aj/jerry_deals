@@ -185,6 +185,11 @@
     }).join(' · ');
   }
 
+  function isPlaceholderImg(src, fallbackSrc) {
+    if (!src) return true;
+    return src === fallbackSrc || src.indexOf('product-placeholder.svg') !== -1;
+  }
+
   function renderProductCard(product, options) {
     var opts = options || {};
     var headingTag = opts.headingTag === 'h2' ? 'h2' : 'h3';
@@ -264,24 +269,33 @@
       '<a href="' +
       escapeHtml(detailHref) +
       '" class="flex flex-col gap-gutter-md">' +
-      '<div class="w-full ' +
+      '<div class="product-card-media relative w-full ' +
       imgHeightClass +
       ' rounded-lg bg-light-surface-container-low overflow-hidden flex items-center justify-center ' +
       imgPaddingClass +
+      (isPlaceholderImg(imgSrc, fallbackSrc) ? ' is-fallback' : '') +
       '">' +
+      '<img src="' +
+      imgSrc +
+      '" alt="" aria-hidden="true" onerror="this.remove()" class="product-card-media-backdrop product-card-backdrop-default">' +
+      (mobileImgSrc
+        ? '<img src="' +
+          mobileImgSrc +
+          '" alt="" aria-hidden="true" onerror="this.remove()" class="product-card-media-backdrop product-card-backdrop-mobile">'
+        : '') +
       '<img src="' +
       imgSrc +
       '" alt="' +
       escapeHtml(product.name) +
       '" onerror="if(this.dataset.fb)return;this.dataset.fb=1;this.src=\'' +
       fallbackSrc +
-      '\'" class="product-card-default-image w-full h-full object-contain">' +
+      '\';if(this.parentElement)this.parentElement.classList.add(\'is-fallback\')" class="product-card-default-image product-card-media-fg">' +
       (mobileImgSrc
         ? '<img src="' +
           mobileImgSrc +
           '" alt="" aria-hidden="true" onerror="if(this.dataset.fb)return;this.dataset.fb=1;this.src=\'' +
           fallbackSrc +
-          '\'" class="product-card-mobile-image w-full h-full object-contain">'
+          '\';if(this.parentElement)this.parentElement.classList.add(\'is-fallback\')" class="product-card-mobile-image product-card-media-fg">'
         : '') +
       '</div>' +
       '<div>' +
